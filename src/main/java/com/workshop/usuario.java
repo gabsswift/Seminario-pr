@@ -1,9 +1,5 @@
 package com.workshop;
 
-import java.util.Date;
-import java.util.Calendar;
-import java.util.Scanner;
-
 public class usuario {
 
     public String nome;
@@ -11,18 +7,18 @@ public class usuario {
     public String senha;
     public int idade;
 
-    public boolean validaremail(String e) {
-        if (e.contains("@") == true) {
-            return true;
-        } else {
-            return false;
-        }
+    public usuario(String nome, String email, String senha, int idade) {
+        this.nome = nome;
+        this.email = email;
+        this.senha = senha;
+        this.idade = idade;
     }
 
-    public boolean podeVotar() {
-        if (idade >= 16) { return true; }
-        return false;
+    public boolean podeAcessar() {
+        return idade >= 16;
     }
 
-    public String getInfo() { return "Nome: " + nome + " Email: " + email + " Senha: " + senha + " Idade: " + idade + " Pode votar: " + podeVotar() + " Email valido: " + validaremail(email); }
+    public String exibirInformacoes() {
+        return "Nome: " + nome + ", Email: " + email + ", Idade: " + idade;
+    }
 }
